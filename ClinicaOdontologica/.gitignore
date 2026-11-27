@@ -5,8 +5,7 @@ target/
 !**/src/test/**/target/
 .env
 
-/src/main/resources/application.properties
-/src/main/resources/db.migration
+**/application.properties
 
 ### STS ###
 .apt_generated

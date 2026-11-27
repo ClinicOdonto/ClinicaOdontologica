@@ -1,5 +1,7 @@
 package com.example.ClinicaOdontologica.Recepcionista;
 
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,11 +20,13 @@ public class RecepcionistaController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
+    @CacheEvict(value = "recepcionistas", allEntries = true)
     public Recepcionista criar(@RequestBody Recepcionista recepcionista) {
         return service.criar(recepcionista);
     }
 
     @GetMapping
+    @Cacheable(value = "recepcionistas", key = "'todos'")
     public List<Recepcionista> listar() {
         return service.listar();
     }
