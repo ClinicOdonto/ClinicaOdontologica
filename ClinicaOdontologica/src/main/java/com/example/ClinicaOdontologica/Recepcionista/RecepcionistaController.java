@@ -37,6 +37,19 @@ public class RecepcionistaController {
         return service.buscarPorId(id);
     }
 
+    @PutMapping("/{id}")
+    @CacheEvict(value = "recepcionistas", allEntries = true)
+    public Recepcionista atualizar(@PathVariable UUID id, @RequestBody Recepcionista recepcionista) {
+        return service.atualizar(id, recepcionista);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @CacheEvict(value = "recepcionistas", allEntries = true)
+    public void deletar(@PathVariable UUID id) {
+        service.deletar(id);
+    }
+
 
 
 }
