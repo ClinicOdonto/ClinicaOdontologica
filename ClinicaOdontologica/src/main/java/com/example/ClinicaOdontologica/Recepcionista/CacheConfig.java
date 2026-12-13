@@ -14,7 +14,7 @@ import java.util.concurrent.TimeUnit;
 public class CacheConfig {
 
     @Bean
-    public CacheManager cacheManager() {
+    public CacheManager recepcionistaCacheManager() {
 
         CaffeineCacheManager cacheManager =
                 new CaffeineCacheManager("recepcionistas");
