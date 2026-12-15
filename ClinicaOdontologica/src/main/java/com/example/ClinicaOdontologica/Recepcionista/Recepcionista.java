@@ -46,6 +46,7 @@ public class Recepcionista {
     @Version
     private Long versao;
 
-    public Object getVersion() {
+    public Long getVersion() {
+        return versao;
     }
 }

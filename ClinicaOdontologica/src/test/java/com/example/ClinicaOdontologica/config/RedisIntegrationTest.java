@@ -76,8 +76,8 @@ context.registerBean(
                     assertNotNull(ttl);
 
                     assertTrue(
-                            ttl > 0 && ttl <= 600,
-                            "O TTL deveria estar entre 1 e 600 segundos"
+                            ttl > 0 && ttl <= 300,
+                            "O TTL deveria estar entre 1 e 300 segundos"
                     );
                 }
 

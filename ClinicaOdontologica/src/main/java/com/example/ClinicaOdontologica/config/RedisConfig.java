@@ -30,7 +30,7 @@ public class RedisConfig {
 
         RedisCacheConfiguration config =
                 RedisCacheConfiguration.defaultCacheConfig()
-                        .entryTtl(Duration.ofMinutes(10))
+                        .entryTtl(Duration.ofMinutes(5))
                         .serializeValuesWith(
                                 RedisSerializationContext.SerializationPair
                                 .fromSerializer(RedisSerializer.json()))
